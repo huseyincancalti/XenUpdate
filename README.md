@@ -1,65 +1,104 @@
 <div align="center">
 
-<img src="img/logo.png" alt="XenUpdate Logo" width="110" />
+<img src="img/logo.png" alt="XenUpdate logo" width="110" />
 
 # XenUpdate
 
-**One place for every Windows update.**
+**A single interface for Windows updates.**
 
-Windows scatters its updates across a dozen tools — the Microsoft Store, `winget`, Windows Update, Device Manager, GPU driver pages, BIOS download portals. XenUpdate pulls all of it into a single, clean interface. It also goes further: for updates that can't be automated (GPU drivers, BIOS, firmware), it detects your exact hardware and walks you through the process step by step.
-
-[![.NET 8](https://img.shields.io/badge/.NET-8.0-blueviolet.svg)](https://dotnet.microsoft.com/)
-[![WPF](https://img.shields.io/badge/UI-WPF-blue.svg)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4)](https://dotnet.microsoft.com/)
+[![WPF](https://img.shields.io/badge/UI-WPF-0078D4)](https://learn.microsoft.com/dotnet/desktop/wpf/)
 
 </div>
 
----
+XenUpdate brings app, Windows, driver, and Python package updates into one interface. For updates that require manual steps, such as GPU drivers or BIOS firmware, it detects hardware and provides a guided process.
+
+<div align="center">
+
+**[Download](#download)** · **[Quick start](#quick-start)** · **[Features](#features)** · **[Screenshots](#screenshots)** · **[Limitations and privacy](#limitations-and-privacy)** · **[Architecture and build](#architecture-and-build)** · **[License](#license)**
+
+<br>
+
+<img src="docs/screenshots/xen-overview.png" alt="XenUpdate overview dashboard" />
+
+</div>
 
 ## Download
 
-Grab the latest release from the [Releases page](../../releases/latest).
+Get the latest release from the [Releases page](../../releases/latest).
 
-**XenUpdate ships self-contained** — the .NET 8 runtime is bundled inside the zip. Nothing to install. Unzip and run.
+XenUpdate is distributed as a self-contained .NET 8 zip. The runtime is included; unzip the archive to run it.
 
-> **Run as Administrator** is recommended. Some operations (driver installs, Windows Updates, System Restore points) require elevated privileges.
+## Quick start
 
-### Windows SmartScreen
+1. Download and unzip the latest release.
+2. Run `XenUpdate.exe`.
+3. Run as Administrator when using operations that need elevated privileges.
 
-The first time you launch XenUpdate, SmartScreen may show a "Windows protected your PC" warning. This is normal for new open-source apps that haven't built up a download history yet.
-Click **"More info" → "Run anyway"** to proceed. The full source code is available here if you want to verify anything.
-
----
-
-## What it does
+## Features
 
 | Feature | Details |
 |---|---|
-| **App updates** | Scans via `winget`, shows live download sizes, updates selected apps |
-| **Windows Updates** | Lists pending OS updates via the Windows Update API, installs selected |
-| **Driver updates** | Scans via Windows Update for pending driver packages |
-| **Python package updates** | Scans installed `pip` packages and updates selected ones |
-| **Update Queue** | A Steam-download-queue-style window: shows every update from every source in one flat, live-progress list — freely drag-reorder which installs next, even across sources, and reach it anytime via the always-visible floating button |
-| **Guided Advisor** | Detects your GPU/CPU, checks whether a newer driver actually exists (live NVIDIA check), and walks you through manual updates (GPU, Visual Studio) step by step. A separate "Problem fixes" shelf covers issues that can follow an update (e.g. a driver clean-reinstall) — kept clearly apart from the update guides so it never reads as a pending task on a healthy machine |
-| **Scan All / Select All / Update All** | One button each to scan every source, select everything found, and install it all — in whatever order you leave the Update Queue in |
-| **System Restore** | Creates a restore point automatically before driver/system installs |
-| **Offline awareness** | Dims the UI and shows a badge in the title bar when the network is down |
-| **Blacklist / Whitelist** | Hide packages you never want to see, or pre-approve ones to auto-update the moment you're online |
-| **Tray mode** | Minimize to system tray; background checks run silently |
-| **Drop-in languages** | Add a new locale by dropping a translated `xx.json` into `Assets/Locales` — no rebuild needed. English/Turkish string and guide-catalog parity is enforced by an automated test |
-| **Custom theming** | A glassmorphism UI with a built-in color picker (drag a saturation/hue square, no OS dialog) — pick any Primary/Secondary/Background trio, save individual colors or whole themes for later, and optionally set a blurred background photo with an adjustable cursor spotlight |
-| **Light / Dark theme** | Auto-syncs to whatever background color you pick, or toggle manually from Settings |
-| **Self-updating** | Checks its own GitHub releases and notifies you when a new version is out |
+| **App updates** | Scans via `winget`, shows live download sizes, and updates selected apps. |
+| **Windows Updates** | Lists pending OS updates via the Windows Update API and installs selected updates. |
+| **Driver updates** | Scans Windows Update for pending driver packages. |
+| **Python package updates** | Scans installed `pip` packages and updates selected packages. |
+| **Update Queue** | Shows updates from all sources in one live-progress list. Drag to reorder installations across sources; open the queue from its floating button. |
+| **Guided Advisor** | Detects the GPU and CPU, checks for a newer NVIDIA driver, and guides manual GPU-driver and Visual Studio updates. A separate Problem fixes shelf covers issues that may follow an update, such as a driver clean reinstall. |
+| **Scan All / Select All / Update All** | Scan every source, select all results, and install them in the queue's order. |
+| **System Restore** | Creates a restore point automatically before driver or system installs. |
+| **Offline awareness** | Dims the UI and shows a title-bar badge when the network is down. |
+| **Blacklist / Whitelist** | Hide packages or pre-approve them for automatic updates when online. |
+| **Tray mode** | Minimize to the system tray; background checks run silently. |
+| **Drop-in languages** | Add a locale by placing a translated `xx.json` file in `Assets/Locales`; no rebuild is needed. An automated test checks English/Turkish string and guide-catalog parity. |
+| **Custom theming** | Use the built-in color picker to choose Primary, Secondary, and Background colors; save colors or themes and optionally set a blurred background photo with an adjustable cursor spotlight. |
+| **Light / Dark theme** | Syncs to the selected background color or can be toggled in Settings. |
+| **Self-updating** | Checks XenUpdate's GitHub releases and notifies you when a new version is available. |
 
----
+## Screenshots
 
-## Architecture
+<img src="docs/screenshots/xen-programs.png" alt="Available program updates" />
+Review application versions and pending updates.
 
-XenUpdate is a WPF/.NET 8 app built on a clean layered MVVM architecture.
+<img src="docs/screenshots/xen-queue.png" alt="Update queue progress" />
+Track updates from multiple sources in one queue.
+
+<details>
+<summary>More screenshots</summary>
+
+<img src="docs/screenshots/xen-drivers.png" alt="Available driver updates" />
+Review detected driver updates.
+
+<img src="docs/screenshots/xen-hardwarehub.png" alt="Hardware information" />
+View detected system hardware.
+
+<img src="docs/screenshots/xen-pippackages.png" alt="Python package updates" />
+Review installed Python packages with available updates.
+
+<img src="docs/screenshots/xen-settings.png" alt="XenUpdate settings" />
+Configure XenUpdate preferences.
+
+<img src="docs/screenshots/xen-windowsupdates.png" alt="Windows updates" />
+Review pending Windows updates.
+
+</details>
+
+## Limitations and privacy
+
+Run as Administrator is recommended. Driver installs, Windows Updates, and System Restore points may require elevated privileges.
+
+Windows SmartScreen may show a "Windows protected your PC" warning the first time you launch XenUpdate. Choose **More info → Run anyway** to proceed. The source code is available in this repository.
+
+XenUpdate checks GitHub releases for its own updates. See the source code for the implementation details of this request.
+
+## Architecture and build
+
+XenUpdate is a WPF/.NET 8 app using a layered MVVM architecture.
 
 **Tech stack**
+
 - C# / .NET 8 · WPF
-- [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) — MVVM, commands, messaging
+- [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) — MVVM, commands, and messaging
 - [MaterialDesignInXamlToolkit](https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit) — UI components
 - [H.NotifyIcon.Wpf](https://github.com/HavenDV/H.NotifyIcon) — system tray
 - [gong-wpf-dragdrop](https://github.com/punker76/gong-wpf-dragdrop) — Update Queue drag-and-drop reordering
@@ -68,7 +107,7 @@ XenUpdate is a WPF/.NET 8 app built on a clean layered MVVM architecture.
 
 **Project layout**
 
-```
+```text
 XenUpdate.sln
 ├── XenUpdate.App             # WPF shell, views, view-models, themes, tray, localization
 ├── XenUpdate.Core            # Interfaces, models, enums (no dependencies)
@@ -76,9 +115,7 @@ XenUpdate.sln
 └── XenUpdate.Tests           # Unit tests (~85)
 ```
 
-**Build from source**
-
-Requirements: Windows 10/11 · Visual Studio 2022 · .NET 8 SDK · winget installed
+**Requirements:** Windows 10/11 · Visual Studio 2022 · .NET 8 SDK · `winget` installed
 
 ```bash
 git clone https://github.com/huseyincancalti/XenUpdate.git
@@ -86,25 +123,21 @@ cd XenUpdate
 # Open XenUpdate.sln in Visual Studio 2022, set XenUpdate.App as startup project, run as Admin
 ```
 
-Or from the command line:
+Or build from the command line:
 
 ```bash
 dotnet build XenUpdate.sln -c Release
 ```
 
-Self-contained portable publish (replicates the release zip):
+Self-contained portable publish, matching the release zip:
 
 ```bash
 dotnet publish XenUpdate.App/XenUpdate.App.csproj -c Release -r win-x64 --self-contained true
 ```
 
----
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
----
 
 <div align="center">
 
