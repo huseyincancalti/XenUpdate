@@ -16,7 +16,7 @@ Open an [issue](https://github.com/huseyincancalti/XenUpdate/issues/new) that sa
 
 ## Send a pull request
 
-You need Windows 10 or 11, the .NET 8 SDK or newer, and `winget`.
+You need Windows 11, the .NET 8 SDK or newer, and `winget`.
 
 ```bash
 dotnet build XenUpdate.sln -c Release

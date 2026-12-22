@@ -1,7 +1,7 @@
 # FAQ
 
 **What do I need to run XenUpdate?**
-Windows 10 or 11 with `winget` for app updates. The .NET runtime is inside the zip, so there is nothing else to install: unzip and run `XenUpdate.exe`.
+Windows 11 with `winget` for app updates; it has not been tested on Windows 10. The .NET runtime is inside the zip, so there is nothing else to install: unzip and run `XenUpdate.exe`.
 
 **Windows says "Windows protected your PC". What do I do?**
 Choose **More info → Run anyway**. The source code is in this repository.

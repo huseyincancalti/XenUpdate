@@ -1,7 +1,7 @@
 # SSS
 
 **XenUpdate'i çalıştırmak için ne gerekiyor?**
-Windows 10 ya da 11 ve uygulama güncellemeleri için `winget`. .NET çalışma zamanı zip'in içinde, başka bir şey kurman gerekmiyor: zip'i aç ve `XenUpdate.exe` dosyasını çalıştır.
+Windows 11 ve uygulama güncellemeleri için `winget`; Windows 10'da denenmedi. .NET çalışma zamanı zip'in içinde, başka bir şey kurman gerekmiyor: zip'i aç ve `XenUpdate.exe` dosyasını çalıştır.
 
 **Windows "Windows protected your PC" diyor. Ne yapmalıyım?**
 "More info → Run anyway" seçeneğini kullan. Kaynak kodu bu repoda.
