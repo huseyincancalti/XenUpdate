@@ -1,0 +1,108 @@
+{
+  "name": "XenUpdate",
+  "platforms": [
+    "Windows"
+  ],
+  "tr": {
+    "tagline": "Windows güncellemelerini tek bir yönetim yüzeyinde birleştiren masaüstü aracı.",
+    "description": "winget, Windows Update ve sürücü güncellemelerini ortak bir arayüzde toplar. Sıralanabilir güncelleme kuyruğu, geri yükleme noktaları ve arka plan kontrolleri sunar. GPU ve BIOS gibi donanıma özel işlemlerde kullanıcıya yönlendirme sağlar; bu işlemleri tamamen otomatik yaptığı iddia edilmez.",
+    "kind": "Masaüstü programı",
+    "what": "Güncelleme yöneticisi",
+    "features": [
+      [
+        "Uygulama güncellemeleri",
+        "winget ile tarar, canlı indirme boyutlarını gösterir ve seçtiğin uygulamaları günceller."
+      ],
+      [
+        "Windows güncellemeleri",
+        "Bekleyen işletim sistemi güncellemelerini Windows Update API ile listeler, seçtiklerini kurar."
+      ],
+      [
+        "Sürücü güncellemeleri",
+        "Windows Update üzerinden bekleyen sürücü paketlerini tarar."
+      ],
+      [
+        "Güncelleme kuyruğu",
+        "Her kaynaktaki güncellemeyi tek, canlı ilerlemeli bir listede gösterir. Sıralamayı, kaynaklar arasında bile, sürükleyerek değiştirirsin."
+      ],
+      [
+        "Yönlendirmeli danışman",
+        "GPU ve CPU’yu algılar, daha yeni bir sürücü olup olmadığını denetler (NVIDIA için canlı). GPU ve Visual Studio gibi elle yapılan güncellemelerde adım adım yol gösterir."
+      ],
+      [
+        "Sistem geri yükleme",
+        "Sürücü kurulumlarından önce otomatik bir geri yükleme noktası oluşturur."
+      ]
+    ],
+    "requirements": [
+      [
+        "İşletim sistemi",
+        "Windows 11. Windows 10’da denenmedi."
+      ],
+      [
+        "Ek kurulum",
+        ".NET 8 çalışma zamanı pakete dahildir; zip’i açıp çalıştırmak yeterli"
+      ],
+      [
+        "Yönetici hakkı",
+        "Gerekli; uygulama her açılışta yönetici izni ister."
+      ]
+    ],
+    "install": [
+      "Son sürümü sürümler sayfasından indir.",
+      "Zip’i aç ve XenUpdate’i çalıştır; Windows’un yönetici izni sorusunu onayla.",
+      "SmartScreen ilk açılışta uyarı gösterebilir; **More info**, ardından **Run anyway** ile devam et. Henüz indirme geçmişi oluşmamış yeni açık kaynak uygulamalarda bu normaldir."
+    ]
+  },
+  "en": {
+    "tagline": "A desktop tool bringing Windows updates into one interface.",
+    "description": "Brings winget, Windows Update and driver updates into a shared interface, with a reorderable update queue, restore points and background checks. Hardware-specific GPU and BIOS work receives guided assistance rather than a claim of full automation.",
+    "kind": "Desktop program",
+    "what": "Update manager",
+    "features": [
+      [
+        "App updates",
+        "Scans with winget, shows live download sizes and updates the apps you select."
+      ],
+      [
+        "Windows updates",
+        "Lists pending operating system updates through the Windows Update API and installs the ones you select."
+      ],
+      [
+        "Driver updates",
+        "Scans pending driver packages through Windows Update."
+      ],
+      [
+        "Update queue",
+        "Shows the updates from every source in a single list with live progress. You reorder it by dragging, even across sources."
+      ],
+      [
+        "Guided advisor",
+        "Detects the GPU and CPU and checks whether a newer driver exists (live for NVIDIA). For manual updates such as the GPU and Visual Studio, it guides you step by step."
+      ],
+      [
+        "System restore",
+        "Creates an automatic restore point before driver installs."
+      ]
+    ],
+    "requirements": [
+      [
+        "Operating system",
+        "Windows 11. Not tested on Windows 10."
+      ],
+      [
+        "Extra installation",
+        "The .NET 8 runtime is included in the package; unzipping and running is enough"
+      ],
+      [
+        "Administrator rights",
+        "Required; the app asks for administrator permission every time it opens."
+      ]
+    ],
+    "install": [
+      "Download the latest release from the releases page.",
+      "Unzip and run XenUpdate, then approve the Windows administrator permission prompt.",
+      "SmartScreen may show a warning on first launch; continue with **More info**, then **Run anyway**. This is normal for new open-source apps that have not built up a download history yet."
+    ]
+  }
+}
