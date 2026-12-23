@@ -49,7 +49,7 @@ XenUpdate is distributed as a self-contained .NET 8 zip. The runtime is included
 | **Update Queue** | Shows updates from all sources in one live-progress list. Drag to reorder installations across sources; open the queue from its floating button. |
 | **Guided Advisor** | Detects the GPU and CPU, checks for a newer NVIDIA driver, and guides manual GPU-driver and Visual Studio updates. A separate Problem fixes shelf covers issues that may follow an update, such as a driver clean reinstall. |
 | **Scan All / Select All / Update All** | Scan every source, select all results, and install them in the queue's order. |
-| **System Restore** | Creates a restore point automatically before driver or system installs. |
+| **System Restore** | Creates a restore point automatically before driver installs. |
 | **Offline awareness** | Dims the UI and shows a title-bar badge when the network is down. |
 | **Blacklist / Whitelist** | Hide packages or pre-approve them for automatic updates when online. |
 | **Tray mode** | Minimize to the system tray; background checks run silently. |
