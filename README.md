@@ -6,6 +6,7 @@
 
 **A single interface for Windows updates.**
 
+[![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows&logoColor=white)](#download)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4)](https://dotnet.microsoft.com/)
 [![WPF](https://img.shields.io/badge/UI-WPF-0078D4)](https://learn.microsoft.com/dotnet/desktop/wpf/)
 
@@ -27,13 +28,15 @@ XenUpdate brings app, Windows, driver, and Python package updates into one inter
 
 Get the latest release from the [Releases page](../../releases/latest).
 
+XenUpdate is built and tested on Windows 11; it has not been tested on Windows 10.
+
 XenUpdate is distributed as a self-contained .NET 8 zip. The runtime is included; unzip the archive to run it.
 
 ## Quick start
 
 1. Download and unzip the latest release.
 2. Run `XenUpdate.exe`.
-3. Run as Administrator when using operations that need elevated privileges.
+3. Accept the Windows prompt: XenUpdate asks for administrator rights every time it starts.
 
 ## Features
 
@@ -85,7 +88,7 @@ Review pending Windows updates.
 
 ## Limitations and privacy
 
-Run as Administrator is recommended. Driver installs, Windows Updates, and System Restore points may require elevated privileges.
+XenUpdate always runs as administrator: driver installs, Windows Updates, and System Restore points need it.
 
 Windows SmartScreen may show a "Windows protected your PC" warning the first time you launch XenUpdate. Choose **More info → Run anyway** to proceed. The source code is available in this repository.
 
@@ -115,7 +118,7 @@ XenUpdate.sln
 └── XenUpdate.Tests           # Unit tests (~85)
 ```
 
-**Requirements:** Windows 10/11 · Visual Studio 2022 · .NET 8 SDK · `winget` installed
+**Requirements:** Windows 11 · Visual Studio 2022 · .NET 8 SDK · `winget` installed
 
 ```bash
 git clone https://github.com/huseyincancalti/XenUpdate.git
@@ -143,6 +146,6 @@ MIT — see [LICENSE](LICENSE).
 
 **Developed by Hüseyin Can Çaltı**
 
-[karakedidub.com](https://karakedidub.com) · [hsyncalti2@gmail.com](mailto:hsyncalti2@gmail.com) · [@huseyincancalti](https://github.com/huseyincancalti)
+[karakedidub.com](https://karakedidub.com) · [karakedidub@gmail.com](mailto:karakedidub@gmail.com) · [@huseyincancalti](https://github.com/huseyincancalti)
 
 </div>
